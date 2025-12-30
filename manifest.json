@@ -1,0 +1,31 @@
+{
+    "manifest_version": 3,
+    "name": "Educative Caret Collapser",
+    "version": "1.0.0",
+    "description": "Collapse all ^ caret sections on Educative Grokking System Design pages.",
+    "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+    },
+    "permissions": ["scripting", "activeTab"],
+    "host_permissions": [
+      "https://www.educative.io/courses/*"
+    ],
+    "action": {
+      "default_title": "Collapse Educative carets"
+    },
+    "background": {
+      "service_worker": "background.js"
+    },
+    "content_scripts": [
+      {
+        "matches": [
+          "https://www.educative.io/courses/*"
+        ],
+        "js": ["content.js"],
+        "run_at": "document_idle"
+      }
+    ]
+  }
+  
